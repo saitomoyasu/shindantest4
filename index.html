@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ふたりの取説｜前略プロフ・i-mode風レトロ版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFE8F2;
+  --ink:#2B2230;
+  --sub:#6E5F75;
+  --accent:#FF5FA2;
+  --accent-dk:#C93674;
+  --card:#FFFFFF;
+  --line:#DECFE6;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0; min-height:100%;}
+body{
+  color:var(--ink);
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 2px, transparent 2px, transparent 4px),
+    linear-gradient(180deg, #F6E6F2 0%, #E7ECF8 100%);
+  padding:env(safe-area-inset-top,10px) 12px calc(env(safe-area-inset-bottom,16px) + 36px);
+}
+.wrap{
+  max-width:740px;
+  margin:0 auto;
+  padding-top:10px;
+}
+
+/* i-mode風ヘッダー */
+.imode-bar{
+  background:linear-gradient(180deg, #4A4A5E 0%, #242433 100%);
+  color:#fff;
+  border:2px solid #151520;
+  border-radius:14px 14px 0 0;
+  padding:9px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:"DotGothic16",monospace;
+  font-size:13px;
+}
+.imode-sig{color:#7CFF9E; font-size:12px;}
+.main-box{
+  background:var(--card);
+  border:2px solid #151520;
+  border-top:none;
+  border-radius:0 0 16px 16px;
+  padding:18px 16px 22px;
+  box-shadow:0 8px 0 rgba(36,36,51,0.15);
+}
+
+.hero-head{
+  text-align:center;
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:2px dotted var(--line);
+}
+.hero-head h1{
+  font-family:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+  font-size:24px;
+  margin:0 0 4px;
+  letter-spacing:0.06em;
+}
+.hero-sub{
+  font-size:12px;
+  color:var(--sub);
+  margin:0;
+  font-weight:700;
+}
+
+.screen{display:none;}
+.screen.active{display:block; animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+/* 関係性選択 */
+.rel-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+.rel-btn{
+  border:2px solid var(--line);
+  background:#FAF7FC;
+  border-radius:12px;
+  padding:10px 6px;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--ink);
+  cursor:pointer;
+  text-align:center;
+}
+.rel-btn .emo{display:block; font-size:22px; margin-bottom:2px;}
+.rel-btn.sel{
+  border-color:var(--accent);
+  background:#FFF0F6;
+  box-shadow:0 3px 0 var(--accent);
+}
+
+/* スキン選択 */
+.skin-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+.skin-btn{
+  border:2px solid #C8BED0;
+  border-radius:12px;
+  padding:10px 6px;
+  font-family:inherit;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  text-align:center;
+}
+.skin-btn.s-pink{background:#FFF0F6; color:#C22B6E;}
+.skin-btn.s-goth{background:#18181E; color:#F3F3F8;}
+.skin-btn.s-vkei{background:#4B070B; color:#FFDADA;}
+.skin-btn.sel{outline:3px solid #FF5FA2; outline-offset:2px;}
+
+/* フォーム項目 */
+.turn-pill{
+  display:inline-block;
+  background:#242433;
+  color:#7CFF9E;
+  font-family:"DotGothic16",monospace;
+  font-size:12px;
+  padding:4px 12px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.f-group{
+  background:#FAF8FC;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:11px 12px;
+  margin-bottom:10px;
+}
+.f-label{
+  display:block;
+  font-size:12.5px;
+  font-weight:800;
+  margin-bottom:6px;
+  color:var(--ink);
+}
+.f-input{
+  width:100%;
+  border:2px solid #D7C9E0;
+  background:#fff;
+  border-radius:8px;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+  outline:none;
+}
+.f-input:focus{border-color:var(--accent);}
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:6px;
+}
+.q-chip{
+  border:1.5px solid #D7C9E0;
+  background:#fff;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--sub);
+  cursor:pointer;
+  font-family:inherit;
+}
+.q-chip.sel{
+  background:var(--accent);
+  border-color:var(--accent-dk);
+  color:#fff;
+}
+
+.err-msg{
+  min-height:18px;
+  font-size:12px;
+  font-weight:800;
+  color:#D92652;
+  margin:4px 0 8px;
+}
+.go-btn{
+  width:100%;
+  border:2px solid #151520;
+  background:linear-gradient(180deg, #FF7CB5 0%, #FF4E98 100%);
+  color:#fff;
+  font-family:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+  font-size:16px;
+  font-weight:700;
+  padding:14px;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 4px 0 #151520;
+}
+.go-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #151520;}
+
+/* 交代画面 */
+.handoff-box{
+  text-align:center;
+  padding:24px 14px;
+  background:#F6F4FA;
+  border:2px dashed #9D8EB0;
+  border-radius:14px;
+}
+
+/* ================================
+   前略プロフィール風 L判カード (89:127)
+   ================================ */
+.cards-pair{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  justify-items:center;
+  margin-bottom:18px;
+}
+@media (min-width:680px){
+  .cards-pair{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+.zen-card{
+  width:100%;
+  max-width:316px;
+  aspect-ratio:89/127;
+  position:relative;
+  overflow:hidden;
+  border:2px solid #222;
+  box-shadow:0 6px 18px rgba(0,0,0,0.18);
+  display:flex;
+  flex-direction:column;
+  font-family:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+}
+
+/* スキン1：姫系ピンクレース */
+.zen-card.skin-pink{
+  background:#FFFFFF;
+  color:#C43272;
+  --band-bg:#FFCFE3;
+  --band-fg:#9B1B53;
+  --row-alt:#FFF4F9;
+  --lace:#FFB5D5;
+}
+/* スキン2：ゴスロリ黒×銀リボン */
+.zen-card.skin-goth{
+  background:#0D0D12;
+  color:#F2F2F7;
+  --band-bg:#FFFFFF;
+  --band-fg:#121218;
+  --row-alt:#1C1C24;
+  --lace:#464655;
+}
+/* スキン3：厨二ダークレッド */
+.zen-card.skin-vkei{
+  background:#4C0609;
+  color:#FFD6D6;
+  --band-bg:#0E0607;
+  --band-fg:#FF9E9E;
+  --row-alt:#6B0C11;
+  --lace:#220305;
+}
+
+/* 両端レース装飾 */
+.lace-side{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:16px;
+  background-image:radial-gradient(circle at 8px 8px, var(--lace) 5px, transparent 5.5px);
+  background-size:16px 16px;
+  opacity:0.88;
+  pointer-events:none;
+}
+.lace-side.left{left:0;}
+.lace-side.right{right:0;}
+
+.zen-inner{
+  position:relative;
+  z-index:2;
+  flex:1;
+  padding:8px 20px 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.zen-meta{
+  text-align:right;
+  font-size:9.5px;
+  line-height:1.3;
+  opacity:0.9;
+}
+.zen-name-bar{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  padding:4px 10px;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:0.05em;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:3px -20px 5px;
+  padding-left:22px;
+  padding-right:22px;
+}
+.zen-rel-tag{
+  font-size:9.5px;
+  padding:1px 6px;
+  border:1px solid currentColor;
+  border-radius:4px;
+}
+
+.zen-avatar-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:2px 0;
+}
+.zen-avatar-box{
+  width:68px;
+  height:68px;
+  border:2px solid currentColor;
+  background:rgba(255,255,255,0.9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.zen-divider{
+  text-align:center;
+  font-size:11px;
+  letter-spacing:0.12em;
+  margin:2px 0 4px;
+  opacity:0.95;
+}
+
+.zen-rows{
+  display:flex;
+  flex-direction:column;
+  gap:2.5px;
+  flex:1;
+  justify-content:center;
+}
+.zen-row-lbl{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  font-size:9.5px;
+  font-weight:700;
+  padding:1.5px 6px;
+}
+.zen-row-val{
+  background:var(--row-alt);
+  font-size:10.5px;
+  padding:2px 7px;
+  line-height:1.32;
+  word-break:break-word;
+}
+
+.zen-foot{
+  text-align:center;
+  font-size:9px;
+  opacity:0.85;
+  margin-top:4px;
+}
+
+/* 保存・印刷ボタン */
+.save-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:8px;
+}
+.sec-btn{
+  border:2px solid #151520;
+  background:#fff;
+  color:var(--ink);
+  font-family:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  padding:11px 8px;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 3px 0 #151520;
+}
+.sec-btn:active{transform:translateY(2px); box-shadow:none;}
+.print-btn{
+  width:100%;
+  margin-bottom:8px;
+  background:#E7F8EF;
+}
+.retry-link{
+  display:block;
+  width:100%;
+  text-align:center;
+  background:none;
+  border:none;
+  color:var(--accent-dk);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:800;
+  padding:8px;
+  cursor:pointer;
+  text-decoration:underline;
+}
+
+@media print{
+  body{background:#fff !important; padding:0;}
+  .imode-bar, .hero-head, .no-print{display:none !important;}
+  .main-box{border:none; box-shadow:none; padding:0;}
+  .cards-pair{grid-template-columns:1fr 1fr; gap:10mm;}
+  .zen-card{box-shadow:none; break-inside:avoid; max-width:89mm;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="imode-bar">
+    <span>📱 i-mode｜ふたりの取説</span>
+    <span class="imode-sig">ﾊﾞﾘ3 📶</span>
+  </div>
+
+  <div class="main-box">
+    <div class="hero-head">
+      <h1>📜 ふたりの取説</h1>
+      <p class="hero-sub">前略プロフ風・L判2枚一組プリント対応（友達＆カップルOK）</p>
+    </div>
+
+    <!-- 入力フォーム（1人目・2人目共通） -->
+    <section class="screen active" id="screenForm">
+      <div id="relSection">
+        <div class="f-label">★ ふたりの関係性を選んでね</div>
+        <div class="rel-grid" id="relGrid">
+          <button class="rel-btn sel" type="button" data-rel="💞 カップル"><span class="emo">💞</span>カップル</button>
+          <button class="rel-btn" type="button" data-rel="🤝 親友・ダチ"><span class="emo">🤝</span>友達・親友</button>
+          <button class="rel-btn" type="button" data-rel="✨ 相棒・仲間"><span class="emo">✨</span>相棒・同僚</button>
+        </div>
+      </div>
+
+      <span class="turn-pill" id="turnPill">1人目の取説を作成中</span>
+
+      <div class="f-group">
+        <span class="f-label">🎨 ケータイ着せ替えスキン（L判カード背景）</span>
+        <div class="skin-grid" id="skinGrid">
+          <button class="skin-btn s-pink sel" type="button" data-skin="pink">🌸 姫ピンク</button>
+          <button class="skin-btn s-goth" type="button" data-skin="goth">🖤 黒ゴスロリ</button>
+          <button class="skin-btn s-vkei" type="button" data-skin="vkei">🦇 V系ﾚｯﾄﾞ</button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" for="fHn">① 【HN（ハンドルネーム）】</label>
+        <input class="f-input" id="fHn" type="text" maxlength="16" placeholder="例：☆みゆぽよ☆">
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" for="fOrigin">② 【HNの由来・相手からの呼び名】</label>
+        <input class="f-input" id="fOrigin" type="text" maxlength="26" placeholder="例：ノリと勢い／みゆって呼ばれてる">
+      </div>
+
+      <div class="f-group">
+        <span class="f-label">③ 【機種（性格タイプ）】</span>
+        <div class="chip-row" id="chipType">
+          <button class="q-chip sel" type="button">電池長持ちﾏｲﾍﾟｰｽ型</button>
+          <button class="q-chip" type="button">深夜ﾃﾝｼｮﾝ型</button>
+          <button class="q-chip" type="button">秒で機嫌直る単純型</button>
+          <button class="q-chip" type="button">通知待ちかまって型</button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" for="fFuel">④ 【好きなもの（燃料）】※これで3時間もちます</label>
+        <input class="f-input" id="fFuel" type="text" maxlength="26" placeholder="例：タピオカと褒め言葉">
+        <div class="chip-row" id="chipFuel">
+          <button class="q-chip" type="button">甘いスイーツ</button>
+          <button class="q-chip" type="button">ラーメン</button>
+          <button class="q-chip" type="button">睡眠</button>
+          <button class="q-chip" type="button">とにかく褒める</button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <span class="f-label">⑤ 【嫌いなもの（取扱注意⚠）】</span>
+        <div class="chip-row" id="chipWarn">
+          <button class="q-chip sel" type="button">既読スルー</button>
+          <button class="q-chip" type="button">急な予定変更</button>
+          <button class="q-chip" type="button">空腹状態</button>
+          <button class="q-chip" type="button">雑な扱い</button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <span class="f-label">⑥ 【故障かな？と思ったら（直し方）】</span>
+        <div class="chip-row" id="chipFix">
+          <button class="q-chip sel" type="button">美味しいものを与える</button>
+          <button class="q-chip" type="button">そっとしておく</button>
+          <button class="q-chip" type="button">話をひたすら聞く</button>
+          <button class="q-chip" type="button">とりあえず笑わせる</button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" for="fImp">⑦ 【相手への第一印象】</label>
+        <input class="f-input" id="fImp" type="text" maxlength="26" placeholder="例：クールかと思ったら面白すぎた">
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" for="fMsg">⑧ 【最後に相手へ一言（ﾌﾘｰｽﾍﾟｰｽ）】</label>
+        <input class="f-input" id="fMsg" type="text" maxlength="32" placeholder="例：これからも末永くﾖﾛｼｸ!!">
+      </div>
+
+      <div class="err-msg" id="formErr"></div>
+      <button class="go-btn" id="submitPlayerBtn" type="button">1人目を登録して2人目へ →</button>
+    </section>
+
+    <!-- 交代画面 -->
+    <section class="screen" id="screenHandoff">
+      <div class="handoff-box">
+        <div style="font-size:44px; margin-bottom:6px;">📱🔁</div>
+        <h2 style="font-size:18px; margin:0 0 8px;">1人目の取説を保存しました！</h2>
+        <p style="font-size:13px; color:var(--sub); line-height:1.7; margin:0 0 18px;">
+          次は<strong>2人目</strong>のターンです。<br>スマホを交代して、同じように入力してね！
+        </p>
+        <button class="go-btn" id="goP2Btn" type="button">2人目の取説を作る →</button>
+      </div>
+    </section>
+
+    <!-- 2枚一組L判カード結果 -->
+    <section class="screen" id="screenResult">
+      <div class="cards-pair" id="cardsPair"></div>
+
+      <div class="save-actions no-print">
+        <button class="sec-btn" id="saveP1Btn" type="button">🖼️ 1枚目を保存 (L判)</button>
+        <button class="sec-btn" id="saveP2Btn" type="button">🖼️ 2枚目を保存 (L判)</button>
+      </div>
+      <button class="sec-btn print-btn no-print" id="printBothBtn" type="button">🖨️ 2枚まとめてL判印刷 / PDF保存</button>
+      <p class="no-print" style="text-align:center; font-size:11.5px; color:var(--sub); margin:4px 0 10px;">
+        📸 L判(89×127mm)サイズで保存して、ふたりで1枚ずつ交換して保管しよう！
+      </p>
+      <button class="retry-link no-print" id="restartBtn" type="button">🔄 最初から作り直す</button>
+    </section>
+  </div>
+</div>
+
+<script>
+let relation = "💞 カップル";
+let currentTurn = 1;
+let selectedSkin = "pink";
+let p1Data = null;
+let p2Data = null;
+
+function todayShort(){
+  const n = new Date();
+  return String(n.getFullYear()).slice(-2) + "/" +
+         String(n.getMonth()+1).padStart(2,'0') + "/" +
+         String(n.getDate()).padStart(2,'0');
+}
+
+// 関係性選択
+document.querySelectorAll('#relGrid .rel-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#relGrid .rel-btn').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+    relation = btn.dataset.rel;
+  });
+});
+
+// スキン選択
+document.querySelectorAll('#skinGrid .skin-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#skinGrid .skin-btn').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+    selectedSkin = btn.dataset.skin;
+  });
+});
+
+// 4択チップグループ
+function initSingleChips(id){
+  document.querySelectorAll('#'+id+' .q-chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#'+id+' .q-chip').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+    });
+  });
+}
+initSingleChips('chipType');
+initSingleChips('chipWarn');
+initSingleChips('chipFix');
+
+// 燃料クイック入力チップ
+document.querySelectorAll('#chipFuel .q-chip').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.getElementById('fFuel').value = btn.textContent;
+  });
+});
+
+function getSelectedChip(id){
+  const el = document.querySelector('#'+id+' .q-chip.sel');
+  return el ? el.textContent : '';
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function resetFormForTurn(turn){
+  currentTurn = turn;
+  document.getElementById('relSection').style.display = (turn === 1) ? 'block' : 'none';
+  document.getElementById('turnPill').textContent = turn + '人目の取説を作成中';
+  document.getElementById('submitPlayerBtn').textContent =
+    (turn === 1) ? '1人目を登録して2人目へ →' : '2人目を登録して取説を発行！ ✨';
+  document.getElementById('fHn').value = '';
+  document.getElementById('fOrigin').value = '';
+  document.getElementById('fFuel').value = '';
+  document.getElementById('fImp').value = '';
+  document.getElementById('fMsg').value = '';
+  document.getElementById('formErr').textContent = '';
+}
+
+function avatarSvg(skin){
+  if(skin === 'pink'){
+    return '<svg width="56" height="56" viewBox="0 0 64 64"><circle cx="32" cy="34" r="18" fill="#FFE0D0" stroke="#C43272" stroke-width="2.5"/><path d="M14 32 Q16 14 32 14 Q48 14 50 32" fill="#6E3B3B"/><circle cx="26" cy="34" r="2.5" fill="#2B2230"/><circle cx="38" cy="34" r="2.5" fill="#2B2230"/><path d="M28 42 Q32 45 36 42" fill="none" stroke="#C43272" stroke-width="2"/><polygon points="20,16 32,20 20,24" fill="#FF5FA2"/><polygon points="44,16 32,20 44,24" fill="#FF5FA2"/></svg>';
+  }
+  if(skin === 'goth'){
+    return '<svg width="56" height="56" viewBox="0 0 64 64"><circle cx="32" cy="34" r="18" fill="#FFF0EB" stroke="#222" stroke-width="2.5"/><path d="M13 36 Q14 12 32 12 Q50 12 51 36" fill="#23232E"/><circle cx="26" cy="34" r="2.5" fill="#111"/><circle cx="38" cy="34" r="2.5" fill="#111"/><path d="M29 42 Q32 44 35 42" fill="none" stroke="#222" stroke-width="2"/><rect x="22" y="10" width="20" height="6" rx="3" fill="#FFFFFF" stroke="#222" stroke-width="2"/></svg>';
+  }
+  return '<svg width="56" height="56" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="#F2E9E9" stroke="#220305" stroke-width="2.5"/><circle cx="25" cy="30" r="4" fill="#220305"/><circle cx="39" cy="30" r="4" fill="#220305"/><rect x="25" y="42" width="14" height="5" fill="#fff" stroke="#220305" stroke-width="2"/><line x1="29" y1="42" x2="29" y2="47" stroke="#220305" stroke-width="1.5"/><line x1="35" y1="42" x2="35" y2="47" stroke="#220305" stroke-width="1.5"/></svg>';
+}
+
+function dividerText(skin){
+  if(skin === 'pink') return '｡*ﾟ+.*♡*+ﾟ*｡🎀｡*ﾟ+.*♡*+ﾟ*｡';
+  if(skin === 'goth') return '✦*ﾟ+.✧🎀✧.+ﾟ*✦';
+  return '†━━━ 💀 ♥ 💀 ━━━†';
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[s]));
+}
+
+function buildCardHtml(d, partnerHn, idx){
+  const dateStr = todayShort();
+  return '<div class="zen-card skin-' + d.skin + '">' +
+    '<div class="lace-side left"></div><div class="lace-side right"></div>' +
+    '<div class="zen-inner">' +
+      '<div class="zen-meta">[ふたりの取説] 最終更新日:' + dateStr + ' / ｷﾘ番:0000' + idx + '</div>' +
+      '<div class="zen-name-bar"><span>' + escapeHtml(d.hn) + '</span><span class="zen-rel-tag">' + escapeHtml(relation) + '</span></div>' +
+      '<div class="zen-avatar-row"><div class="zen-avatar-box">' + avatarSvg(d.skin) + '</div></div>' +
+      '<div class="zen-divider">' + dividerText(d.skin) + '</div>' +
+      '<div class="zen-rows">' +
+        '<div class="zen-row-lbl">【HNの由来・呼び名】</div><div class="zen-row-val">' + escapeHtml(d.origin) + '</div>' +
+        '<div class="zen-row-lbl">【機種（性格ﾀｲﾌﾟ）】</div><div class="zen-row-val">' + escapeHtml(d.type) + '</div>' +
+        '<div class="zen-row-lbl">【好きなもの（燃料）】</div><div class="zen-row-val">' + escapeHtml(d.fuel) + '</div>' +
+        '<div class="zen-row-lbl">【取扱注意⚠】</div><div class="zen-row-val">' + escapeHtml(d.warn) + '</div>' +
+        '<div class="zen-row-lbl">【故障かな？（直し方）】</div><div class="zen-row-val">' + escapeHtml(d.fix) + '</div>' +
+        '<div class="zen-row-lbl">【' + escapeHtml(partnerHn) + 'への第一印象】</div><div class="zen-row-val">' + escapeHtml(d.imp) + '</div>' +
+        '<div class="zen-row-lbl">【最後に一言】</div><div class="zen-row-val">' + escapeHtml(d.msg) + '</div>' +
+      '</div>' +
+      '<div class="zen-foot">保証期間：ずっと｜発行：ふたりの取説</div>' +
+    '</div>' +
+  '</div>';
+}
+
+document.getElementById('submitPlayerBtn').addEventListener('click', ()=>{
+  const hn = document.getElementById('fHn').value.trim();
+  if(!hn){
+    document.getElementById('formErr').textContent = '【HN】だけは入力してね！';
+    return;
+  }
+  const data = {
+    skin: selectedSkin,
+    hn: hn,
+    origin: document.getElementById('fOrigin').value.trim() || 'ﾅｲｼｮ♪',
+    type: getSelectedChip('chipType'),
+    fuel: document.getElementById('fFuel').value.trim() || 'おいしいご飯と笑顔',
+    warn: getSelectedChip('chipWarn'),
+    fix: getSelectedChip('chipFix'),
+    imp: document.getElementById('fImp').value.trim() || 'なんか良さそうな人！',
+    msg: document.getElementById('fMsg').value.trim() || 'これからもﾖﾛｼｸね☆'
+  };
+
+  if(currentTurn === 1){
+    p1Data = data;
+    showScreen('screenHandoff');
+  }else{
+    p2Data = data;
+    document.getElementById('cardsPair').innerHTML =
+      buildCardHtml(p1Data, p2Data.hn, 1) +
+      buildCardHtml(p2Data, p1Data.hn, 2);
+    showScreen('screenResult');
+  }
+});
+
+document.getElementById('goP2Btn').addEventListener('click', ()=>{
+  resetFormForTurn(2);
+  showScreen('screenForm');
+});
+
+document.getElementById('printBothBtn').addEventListener('click', ()=>{
+  window.print();
+});
+
+// L判(89:127 = 1051x1500) PNGダウンロード
+function downloadCardPng(d, partnerHn, idx){
+  const c = document.createElement('canvas');
+  c.width = 1051;
+  c.height = 1500;
+  const ctx = c.getContext('2d');
+
+  const themes = {
+    pink:{bg:'#FFFFFF', fg:'#C43272', bandBg:'#FFCFE3', bandFg:'#9B1B53', alt:'#FFF4F9', lace:'#FFB5D5'},
+    goth:{bg:'#0D0D12', fg:'#F2F2F7', bandBg:'#FFFFFF', bandFg:'#121218', alt:'#1C1C24', lace:'#464655'},
+    vkei:{bg:'#4C0609', fg:'#FFD6D6', bandBg:'#0E0607', bandFg:'#FF9E9E', alt:'#6B0C11', lace:'#220305'}
+  };
+  const th = themes[d.skin];
+
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // 両端レースドット
+  ctx.fillStyle = th.lace;
+  for(let y=18; y<c.height; y+=40){
+    ctx.beginPath(); ctx.arc(24, y, 14, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(c.width-24, y, 14, 0, Math.PI*2); ctx.fill();
+  }
+
+  // 右上メタ
+  ctx.textAlign = 'right';
+  ctx.fillStyle = th.fg;
+  ctx.font = 'bold 24px sans-serif';
+  ctx.fillText('[ふたりの取説] 最終更新日:' + todayShort() + ' / ｷﾘ番:0000' + idx, 995, 54);
+
+  // 名前帯
+  ctx.fillStyle = th.bandBg;
+  ctx.fillRect(0, 76, c.width, 74);
+  ctx.fillStyle = th.bandFg;
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 44px sans-serif';
+  ctx.fillText(d.hn, 62, 128);
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(relation, 988, 124);
+
+  // 区切り線
+  ctx.textAlign = 'center';
+  ctx.fillStyle = th.fg;
+  ctx.font = 'bold 28px sans-serif';
+  ctx.fillText(dividerText(d.skin), 525, 200);
+
+  // 7項目リスト
+  const rows = [
+    ['【HNの由来・呼び名】', d.origin],
+    ['【機種（性格ﾀｲﾌﾟ）】', d.type],
+    ['【好きなもの（燃料）】', d.fuel],
+    ['【取扱注意⚠】', d.warn],
+    ['【故障かな？（直し方）】', d.fix],
+    ['【' + partnerHn + 'への第一印象】', d.imp],
+    ['【最後に一言】', d.msg]
+  ];
+
+  let y = 235;
+  rows.forEach(([lbl, val])=>{
+    ctx.fillStyle = th.bandBg;
+    ctx.fillRect(62, y, 927, 46);
+    ctx.fillStyle = th.bandFg;
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 25px sans-serif';
+    ctx.fillText(lbl, 78, y + 32);
+
+    ctx.fillStyle = th.alt;
+    ctx.fillRect(62, y + 46, 927, 108);
+    ctx.fillStyle = th.fg;
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(val.slice(0, 26), 78, y + 108);
+    y += 170;
+  });
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = th.fg;
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText('保証期間：ずっと｜発行：ふたりの取説', 525, 1465);
+
+  const a = document.createElement('a');
+  a.download = 'torisetsu_' + idx + '_' + d.hn + '.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+document.getElementById('saveP1Btn').addEventListener('click', ()=>{
+  if(p1Data && p2Data) downloadCardPng(p1Data, p2Data.hn, 1);
+});
+document.getElementById('saveP2Btn').addEventListener('click', ()=>{
+  if(p1Data && p2Data) downloadCardPng(p2Data, p1Data.hn, 2);
+});
+
+document.getElementById('restartBtn').addEventListener('click', ()=>{
+  p1Data = null; p2Data = null;
+  resetFormForTurn(1);
+  showScreen('screenForm');
+});
+</script>
+</body>
+</html>
